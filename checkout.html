@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Mousetopia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Mousetopia</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Produk</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Tentang</a>
+                    </li>
+                </ul>
+                <div class="d-flex" id="auth-links">
+                    <!-- Login/Logout buttons will be rendered here by script.js -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section py-5">
+        <div class="container">
+            <!-- Progress Steps -->
+            <div class="checkout-steps mb-5">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="steps-container">
+                            <div class="step active" id="step-1">
+                                <div class="step-number">1</div>
+                                <div class="step-label">Alamat</div>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step" id="step-2">
+                                <div class="step-number">2</div>
+                                <div class="step-label">Pengiriman</div>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step" id="step-3">
+                                <div class="step-number">3</div>
+                                <div class="step-label">Pembayaran</div>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step" id="step-4">
+                                <div class="step-number">4</div>
+                                <div class="step-label">Konfirmasi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Main Content -->
+                <div class="col-lg-8">
+                    <!-- Step 1: Address -->
+                    <div class="checkout-step-content active" id="address-step">
+                        <div class="checkout-card">
+                            <h3 class="step-title mb-4">
+                                <i class="fas fa-map-marker-alt me-2"></i>Alamat Pengiriman
+                            </h3>
+
+                            <form id="address-form">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nama Lengkap *</label>
+                                        <input type="text" class="form-control" placeholder="Masukkan nama lengkap" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nomor Telepon *</label>
+                                        <input type="tel" class="form-control" placeholder="08xx-xxxx-xxxx" required>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Provinsi *</label>
+                                        <select class="form-select" required>
+                                            <option selected>Pilih Provinsi</option>
+                                            <option>Jawa Barat</option>
+                                            <option>Jawa Tengah</option>
+                                            <option>Jawa Timur</option>
+                                            <option>Sumatera Utara</option>
+                                            <option>DKI Jakarta</option>
+                                            <option>Banten</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Kota/Kabupaten *</label>
+                                        <select class="form-select" required>
+                                            <option selected>Pilih Kota</option>
+                                            <option>Bandung</option>
+                                            <option>Jakarta</option>
+                                            <option>Surabaya</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Alamat Lengkap *</label>
+                                    <textarea class="form-control" rows="3" placeholder="Jalan, Nomor Rumah, RT/RW, Kelurahan, Kecamatan" required></textarea>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Kode Pos *</label>
+                                        <input type="text" class="form-control" placeholder="Contoh: 40123" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Catatan (Opsional)</label>
+                                        <input type="text" class="form-control" placeholder="Contoh: Dekat pasar">
+                                    </div>
+                                </div>
+
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="save-address" checked>
+                                    <label class="form-check-label" for="save-address">
+                                        Simpan alamat ini untuk pengiriman selanjutnya
+                                    </label>
+                                </div>
+
+                                <button type="button" class="btn btn-primary btn-lg w-100" onclick="nextStep(2)">
+                                    Lanjut ke Pengiriman <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Shipping -->
+                    <div class="checkout-step-content" id="shipping-step">
+                        <div class="checkout-card">
+                            <h3 class="step-title mb-4">
+                                <i class="fas fa-truck me-2"></i>Pilih Pengiriman
+                            </h3>
+
+                            <div class="shipping-options">
+                                <div class="shipping-option">
+                                    <input type="radio" id="jne" name="shipping" value="jne" class="form-check-input" checked onchange="updateShippingCost(15000)">
+                                    <label for="jne" class="shipping-label">
+                                        <div class="shipping-header">
+                                            <span class="shipping-name">JNE - Reguler</span>
+                                            <span class="shipping-price">Rp 15.000</span>
+                                        </div>
+                                        <div class="shipping-detail">
+                                            Estimasi: 3-4 hari kerja
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="shipping-option">
+                                    <input type="radio" id="jnt" name="shipping" value="jnt" class="form-check-input" onchange="updateShippingCost(25000)">
+                                    <label for="jnt" class="shipping-label">
+                                        <div class="shipping-header">
+                                            <span class="shipping-name">J&T - Express</span>
+                                            <span class="shipping-price">Rp 25.000</span>
+                                        </div>
+                                        <div class="shipping-detail">
+                                            Estimasi: 1-2 hari kerja
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="shipping-option">
+                                    <input type="radio" id="sicepat" name="shipping" value="sicepat" class="form-check-input" onchange="updateShippingCost(35000)">
+                                    <label for="sicepat" class="shipping-label">
+                                        <div class="shipping-header">
+                                            <span class="shipping-name">SiCepat - Reguler Aman</span>
+                                            <span class="shipping-price">Rp 35.000</span>
+                                        </div>
+                                        <div class="shipping-detail">
+                                            Estimasi: Hari yang sama / Besok
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="shipping-option">
+                                    <input type="radio" id="cod" name="shipping" value="cod" class="form-check-input" onchange="updateShippingCost(0)">
+                                    <label for="cod" class="shipping-label">
+                                        <div class="shipping-header">
+                                            <span class="shipping-name">Ambil Sendiri (COD)</span>
+                                            <span class="shipping-price">Gratis</span>
+                                        </div>
+                                        <div class="shipping-detail">
+                                            Ambil di toko kami: Jl. Merdeka No. 123, Bandung
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3 mt-4">
+                                <button type="button" class="btn btn-outline-secondary btn-lg flex-grow-1" onclick="prevStep(1)">
+                                    <i class="fas fa-arrow-left me-2"></i>Kembali
+                                </button>
+                                <button type="button" class="btn btn-primary btn-lg flex-grow-1" onclick="nextStep(3)">
+                                    Lanjut ke Pembayaran <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Payment -->
+                    <div class="checkout-step-content" id="payment-step">
+                        <div class="checkout-card">
+                            <h3 class="step-title mb-4">
+                                <i class="fas fa-credit-card me-2"></i>Metode Pembayaran
+                            </h3>
+
+                            <ul class="nav nav-tabs nav-fill payment-tabs mb-4" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="e-wallet-tab" data-bs-toggle="tab" data-bs-target="#e-wallet" type="button" role="tab" aria-controls="e-wallet" aria-selected="true">
+                                        <i class="fas fa-mobile-alt me-2"></i>E-Wallet
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="bank-tab" data-bs-toggle="tab" data-bs-target="#bank" type="button" role="tab" aria-controls="bank" aria-selected="false">
+                                        <i class="fas fa-university me-2"></i>Transfer Bank
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="card-tab" data-bs-toggle="tab" data-bs-target="#card" type="button" role="tab" aria-controls="card" aria-selected="false">
+                                        <i class="fas fa-credit-card me-2"></i>Kartu Kredit
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="cod-tab" data-bs-toggle="tab" data-bs-target="#cod-payment" type="button" role="tab" aria-controls="cod-payment" aria-selected="false">
+                                        <i class="fas fa-hand-holding-usd me-2"></i>Bayar di Tempat
+                                    </button>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content">
+                                <!-- E-Wallet Tab -->
+                                <div class="tab-pane fade show active" id="e-wallet" role="tabpanel" aria-labelledby="e-wallet-tab">
+                                    <h5 class="mb-3">Pilih E-Wallet</h5>
+                                    <div class="payment-methods">
+                                        <div class="payment-method">
+                                            <input type="radio" id="gopay" name="ewallet" value="gopay" class="form-check-input" checked>
+                                            <label for="gopay" class="payment-label">
+                                                <div class="payment-logo">GoPay</div>
+                                                <div class="payment-detail">Transfer langsung via GoPay</div>
+                                            </label>
+                                        </div>
+
+                                        <div class="payment-method">
+                                            <input type="radio" id="dana" name="ewallet" value="dana" class="form-check-input">
+                                            <label for="dana" class="payment-label">
+                                                <div class="payment-logo">DANA</div>
+                                                <div class="payment-detail">Daftar dan pembayaran instant</div>
+                                            </label>
+                                        </div>
+
+                                        <div class="payment-method">
+                                            <input type="radio" id="ovo" name="ewallet" value="ovo" class="form-check-input">
+                                            <label for="ovo" class="payment-label">
+                                                <div class="payment-logo">OVO</div>
+                                                <div class="payment-detail">Pembayaran dengan poin reward</div>
+                                            </label>
+                                        </div>
+
+                                        <div class="payment-method">
+                                            <input type="radio" id="linkaja" name="ewallet" value="linkaja" class="form-check-input">
+                                            <label for="linkaja" class="payment-label">
+                                                <div class="payment-logo">LinkAja</div>
+                                                <div class="payment-detail">Pembayaran digital dari Telkom</div>
+                                            </label>
+                                        </div>
+
+                                        <div class="payment-method">
+                                            <input type="radio" id="qris" name="ewallet" value="qris" class="form-check-input">
+                                            <label for="qris" class="payment-label qris-method">
+                                                <div class="payment-logo">QRIS</div>
+                                                <div class="payment-detail">Scan QRIS untuk pembayaran instan</div>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- QRIS Section -->
+                                    <div id="qris-section" class="qris-display mt-4" style="display: none;">
+                                        <h5 class="text-center mb-3">Scan QRIS untuk Membayar</h5>
+                                        <div class="qris-container">
+                                            <img src="images/QRIS BOONGAN.jpg" alt="QRIS Code" class="qris-code">
+                                        </div>
+                                        <div class="qris-instructions mt-3">
+                                            <p class="text-center text-muted">
+                                                1. Buka aplikasi e-wallet Anda<br>
+                                                2. Pilih "Scan QRIS"<br>
+                                                3. Arahkan ke QR Code di atas<br>
+                                                4. Konfirmasi dan selesaikan pembayaran
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bank Tab -->
+                                <div class="tab-pane fade" id="bank" role="tabpanel" aria-labelledby="bank-tab">
+                                    <h5 class="mb-3">Pilih Bank</h5>
+                                    <div class="payment-methods">
+                                        <div class="payment-method">
+                                            <input type="radio" id="bca" name="bank" value="bca" class="form-check-input" checked>
+                                            <label for="bca" class="payment-label">
+                                                <div class="payment-logo">BCA</div>
+                                                <div class="payment-detail">Rek: 1234567890 (PT Mousetopia)</div>
+                                            </label>
+                                        </div>
+
+                                        <div class="payment-method">
+                                            <input type="radio" id="mandiri" name="bank" value="mandiri" class="form-check-input">
+                                            <label for="mandiri" class="payment-label">
+                                                <div class="payment-logo">Mandiri</div>
+                                                <div class="payment-detail">Rek: 1670000123456 (PT Mousetopia)</div>
+                                            </label>
+                                        </div>
+
+                                        <div class="payment-method">
+                                            <input type="radio" id="bni" name="bank" value="bni" class="form-check-input">
+                                            <label for="bni" class="payment-label">
+                                                <div class="payment-logo">BNI</div>
+                                                <div class="payment-detail">Rek: 0123456789 (PT Mousetopia)</div>
+                                            </label>
+                                        </div>
+
+                                        <div class="payment-method">
+                                            <input type="radio" id="btn" name="bank" value="btn" class="form-check-input">
+                                            <label for="btn" class="payment-label">
+                                                <div class="payment-logo">BTN</div>
+                                                <div class="payment-detail">Rek: 0012345678 (PT Mousetopia)</div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-info mt-3">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <strong>Catatan:</strong> Silakan transfer ke rekening di atas sesuai dengan nominal yang tertera di ringkasan pembayaran.
+                                    </div>
+                                </div>
+
+                                <!-- Credit Card Tab -->
+                                <div class="tab-pane fade" id="card" role="tabpanel" aria-labelledby="card-tab">
+                                    <h5 class="mb-3">Masukkan Data Kartu Kredit</h5>
+                                    <form>
+                                        <div class="mb-3">
+                                            <label class="form-label">Nama Pemilik Kartu *</label>
+                                            <input type="text" class="form-control" placeholder="Sesuai nama di kartu">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Nomor Kartu *</label>
+                                            <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Berlaku Hingga *</label>
+                                                <input type="text" class="form-control" placeholder="MM/YY">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">CVV *</label>
+                                                <input type="text" class="form-control" placeholder="123" maxlength="3">
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- Cash on Delivery Tab -->
+                                <div class="tab-pane fade" id="cod-payment" role="tabpanel" aria-labelledby="cod-tab">
+                                    <div class="alert alert-success">
+                                        <i class="fas fa-check-circle me-2"></i>
+                                        <strong>Pembayaran Saat Barang Tiba</strong><br>
+                                        Anda dapat membayar kepada kurir saat barang sampai ke tangan Anda. Pastikan uang tunai tersedia di rumah.
+                                    </div>
+                                    <div class="alert alert-warning">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                        <strong>Perhatian:</strong> Biaya COD tambahan sebesar Rp 5.000 akan dikenakan.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3 mt-4">
+                                <button type="button" class="btn btn-outline-secondary btn-lg flex-grow-1" onclick="prevStep(2)">
+                                    <i class="fas fa-arrow-left me-2"></i>Kembali
+                                </button>
+                                <button type="button" class="btn btn-primary btn-lg flex-grow-1" onclick="nextStep(4)">
+                                    Lanjut ke Konfirmasi <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Confirmation -->
+                    <div class="checkout-step-content" id="confirmation-step">
+                        <div class="checkout-card">
+                            <h3 class="step-title mb-4">
+                                <i class="fas fa-check-circle me-2"></i>Konfirmasi Pesanan
+                            </h3>
+
+                            <div class="confirmation-content">
+                                <h5 class="mb-3">Alamat Pengiriman</h5>
+                                <div class="confirmation-box mb-4">
+                                    <p class="mb-1"><strong>Nama:</strong> John Doe</p>
+                                    <p class="mb-1"><strong>Telepon:</strong> 08123456789</p>
+                                    <p class="mb-0"><strong>Alamat:</strong> Jl. Merdeka No. 123, Bandung, Jawa Barat 40123</p>
+                                </div>
+
+                                <h5 class="mb-3">Pengiriman</h5>
+                                <div class="confirmation-box mb-4">
+                                    <p class="mb-0"><strong>JNE - Reguler | Estimasi 3-4 hari kerja</strong></p>
+                                </div>
+
+                                <h5 class="mb-3">Metode Pembayaran</h5>
+                                <div class="confirmation-box mb-4">
+                                    <p class="mb-0"><strong>E-Wallet - GoPay</strong></p>
+                                </div>
+
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Periksa kembali data Anda sebelum melanjutkan. Jika ada yang salah, klik tombol "Kembali".
+                                </div>
+
+                                <div class="d-flex gap-3">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg flex-grow-1" onclick="prevStep(3)">
+                                        <i class="fas fa-arrow-left me-2"></i>Kembali
+                                    </button>
+                                    <button type="button" class="btn btn-success btn-lg flex-grow-1" onclick="completeOrder()">
+                                        <i class="fas fa-check me-2"></i>Selesaikan Pesanan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="order-summary sticky-top" style="top: 100px;">
+                        <h5 class="mb-4">Ringkasan Pesanan</h5>
+
+                        <div class="summary-items mb-4" id="order-items">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+
+                        <hr>
+
+                        <div class="summary-row mb-2">
+                            <span>Subtotal</span>
+                            <span id="subtotal">Rp 0</span>
+                        </div>
+                        <div class="summary-row mb-2">
+                            <span>Ongkir</span>
+                            <span id="shipping-cost">Rp 15.000</span>
+                        </div>
+                        <div class="summary-row mb-2">
+                            <span>Asuransi</span>
+                            <span id="insurance">Rp 50.000</span>
+                        </div>
+                        <div class="summary-row mb-3">
+                            <span>Diskon Promo</span>
+                            <span class="text-success" id="discount">-Rp 0</span>
+                        </div>
+
+                        <div class="summary-divider mb-3"></div>
+
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="total-amount">Rp 0</span>
+                        </div>
+
+                        <button class="btn btn-primary btn-lg w-100 mt-3" onclick="scrollToStep(4)">
+                            <i class="fas fa-lock me-2"></i>Lanjut ke Pembayaran
+                        </button>
+
+                        <div class="mt-3 text-center text-muted small">
+                            <i class="fas fa-shield-alt me-1"></i>Transaksi Aman & Terenkripsi
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>Mousetopia</h5>
+                    <p>Toko penyedia mouse gaming dan produktivitas terpercaya.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Navigasi</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Beranda</a></li>
+                        <li><a href="products.html" class="text-white text-decoration-none">Produk</a></li>
+                        <li><a href="index.html" class="text-white text-decoration-none">Tentang</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Kontak</h5>
+                    <ul class="list-unstyled">
+                        <li>Email: support@mousetopia.com</li>
+                        <li>Telepon: 0812-3456-7890</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Ikuti Kami</h5>
+                    <a href="#" class="text-white text-decoration-none me-2">Facebook</a>
+                    <a href="#" class="text-white text-decoration-none me-2">Instagram</a>
+                    <a href="#" class="text-white text-decoration-none">Twitter</a>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2026 Mousetopia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let shippingCost = 15000;
+        const insuranceCost = 50000;
+        let subtotal = 0;
+
+        // Checkout step navigation
+        const totalSteps = 4;
+        let currentStep = 1;
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(price);
+        }
+
+        function loadProductData() {
+            // Ambil data produk dari sessionStorage
+            const productData = sessionStorage.getItem('currentProduct');
+            const cartData = localStorage.getItem('cart');
+            
+            let items = [];
+            
+            if (productData) {
+                const product = JSON.parse(productData);
+                items.push(product);
+            } else if (cartData) {
+                items = JSON.parse(cartData);
+            } else {
+                // Default jika tidak ada data
+                items = [{
+                    name: 'Mouse Gaming Pro XYZ',
+                    price: 'Rp 799.000',
+                    quantity: 1,
+                    image: 'images/d0155e1ad361723857b4b73a3c8fea64-removebg-preview.png'
+                }];
+            }
+
+            // Generate order items HTML
+            const itemsContainer = document.getElementById('order-items');
+            itemsContainer.innerHTML = '';
+            
+            items.forEach(item => {
+                // Parse price dari string
+                const priceNum = parseInt(item.price.replace(/\D/g, ''));
+                const itemTotal = priceNum * item.quantity;
+                subtotal += itemTotal;
+
+                const itemHTML = `
+                    <div class="summary-item">
+                        <div class="item-info">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-qty">Qty: ${item.quantity}</div>
+                        </div>
+                        <div class="item-price">${formatPrice(itemTotal)}</div>
+                    </div>
+                `;
+                itemsContainer.innerHTML += itemHTML;
+            });
+
+            updateTotal();
+        }
+
+        function showStep(step) {
+            // Hide all steps
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepElement = document.getElementById(`${['address', 'shipping', 'payment', 'confirmation'][i - 1]}-step`);
+                if (stepElement) {
+                    stepElement.classList.remove('active');
+                }
+            }
+
+            // Show selected step
+            const stepMap = ['address-step', 'shipping-step', 'payment-step', 'confirmation-step'];
+            const stepElement = document.getElementById(stepMap[step - 1]);
+            if (stepElement) {
+                stepElement.classList.add('active');
+            }
+
+            // Update progress indicators
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepBtn = document.getElementById(`step-${i}`);
+                if (stepBtn) {
+                    if (i <= step) {
+                        stepBtn.classList.add('active');
+                    } else {
+                        stepBtn.classList.remove('active');
+                    }
+                }
+            }
+
+            currentStep = step;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep(step) {
+            showStep(step);
+        }
+
+        function prevStep(step) {
+            showStep(step);
+        }
+
+        function scrollToStep(step) {
+            showStep(step);
+        }
+
+        function updateShippingCost(cost) {
+            shippingCost = cost;
+            const costText = cost === 0 ? 'Gratis' : formatPrice(cost);
+            document.getElementById('shipping-cost').textContent = costText;
+            updateTotal();
+        }
+
+        function updateTotal() {
+            const discount = subtotal > 1000000 ? 100000 : 0; // Diskon jika subtotal > 1juta
+            const total = subtotal + shippingCost + insuranceCost - discount;
+            
+            document.getElementById('subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('insurance').textContent = formatPrice(insuranceCost);
+            document.getElementById('discount').textContent = discount > 0 ? `-${formatPrice(discount)}` : '-Rp 0';
+            document.getElementById('total-amount').textContent = formatPrice(total);
+        }
+
+        function completeOrder() {
+            const orderNumber = 'PKK-' + new Date().getFullYear() + '-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            alert(`Pesanan Anda telah berhasil diproses!\n\nNomor Pesanan: ${orderNumber}\n\nTerima kasih telah berbelanja di Mousetopia!`);
+            
+            // Clear data
+            sessionStorage.removeItem('currentProduct');
+            localStorage.removeItem('cart');
+            
+            window.location.href = 'index.html';
+        }
+
+        // QRIS display
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load product data
+            loadProductData();
+
+            const qrisRadio = document.getElementById('qris');
+            const qrisSection = document.getElementById('qris-section');
+
+            if (qrisRadio && qrisSection) {
+                qrisRadio.addEventListener('change', function() {
+                    if (this.checked) {
+                        qrisSection.style.display = 'block';
+                    } else {
+                        qrisSection.style.display = 'none';
+                    }
+                });
+            }
+
+            // Initialize first step
+            showStep(1);
+        });
+    </script>
+</body>
+</html>
